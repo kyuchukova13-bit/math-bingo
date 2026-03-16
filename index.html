@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="bg">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universal Math Bingo Professional - DK Edition</title>
+    <title>Math Bingo Professional - Print Optimized</title>
     <style>
         :root {
             --dark-green: #107154;
@@ -29,58 +30,113 @@
         #intro-screen h1 { font-size: 70px; margin: 0; color: var(--sky-blue); text-shadow: 4px 4px 0px var(--bright-pink); }
         .author { font-size: 24px; margin: 15px 0; color: white; opacity: 0.9; font-weight: normal; }
         
-        .setup-box { background: rgba(255,255,255,0.1); padding: 25px; border-radius: 20px; margin: 20px; font-size: 20px; max-width: 600px; border: 2px solid var(--sky-blue); }
-        select { padding: 12px 20px; font-size: 20px; border-radius: 12px; border: none; margin: 15px; cursor: pointer; background: white; color: var(--dark-green); font-weight: bold; }
+        .setup-box { background: rgba(255,255,255,0.1); padding: 25px; border-radius: 20px; margin: 20px; min-width: 450px; }
+        .setup-box label { display: block; margin-bottom: 10px; font-weight: bold; color: var(--sky-blue); }
+        .setup-box select { padding: 12px 20px; font-size: 18px; border-radius: 10px; border: 2px solid var(--sky-blue); background: #051a14; color: white; cursor: pointer; width: 100%; }
 
-        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
         #start-btn, #print-trigger-btn { 
             padding: 20px 40px; font-size: 24px; cursor: pointer; border: none; border-radius: 50px; font-weight: bold; transition: 0.2s;
         }
         #start-btn { background: var(--bright-pink); color: white; box-shadow: 0 8px 0px #9e1a6d; }
         #print-trigger-btn { background: white; color: var(--dark-green); box-shadow: 0 8px 0px #bdc3c7; }
 
-        /* ГЛАВЕН ИНТЕРФЕЙС */
-        #game-container { display: flex; height: 100vh; width: 100vw; align-items: center; justify-content: space-around; padding: 20px; box-sizing: border-box; }
-        .sphere-container { display: flex; flex-direction: column; align-items: center; }
+        /* ИГРА */
+        #game-container { 
+    display: flex; 
+    min-height: 100vh; /* Използвайте min-height вместо height */
+    width: 100vw; 
+    align-items: center; 
+    justify-content: space-around; 
+    padding: 40px; 
+    box-sizing: border-box; 
+}
         #lotto-sphere {
-            position: relative; width: 450px; height: 450px;
+            position: relative; width: 480px; height: 480px;
             background: rgba(255,255,255,0.03); border: 15px solid rgba(153, 204, 249, 0.2);
             border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 80px rgba(0,0,0,0.6);
         }
         .ball {
-            position: absolute; width: 45px; height: 45px; background: var(--ball-grad); border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; color: #0d4d3a; font-weight: bold; font-size: 17px;
+            position: absolute; width: 48px; height: 48px; background: var(--ball-grad); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: #0d4d3a; font-weight: bold; font-size: 19px;
             box-shadow: 4px 8px 15px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3);
         }
 
-        .task-section { display: flex; flex-direction: column; align-items: center; width: 40%; }
-        .flip-card { width: 450px; height: 300px; perspective: 1000px; margin: 20px 0; }
+      .task-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40%;
+    gap: 40px; /* Това раздалечава заглавието, картата и бутона */
+    justify-content: center;
+}
+        .flip-card { 
+    width: 450px; 
+    height: 300px; 
+    perspective: 1000px; 
+    margin: 10px 0; /* Намалете или регулирайте, ако gap: 20px е добавен горе */
+}
         .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
         .is-flipped { transform: rotateY(180deg); }
         .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 35px; display: flex; align-items: center; justify-content: center; }
         .card-front { background: rgba(255,255,255,0.1); border: 4px dashed var(--sky-blue); font-size: 150px; opacity: 0.2; }
-        .card-back { background: white; transform: rotateY(180deg); border: 10px solid #868e06; color: var(--dark-green); font-size: 85px; font-weight: bold; text-align: center; padding: 20px; box-sizing: border-box; }
+        .card-back { background: white; transform: rotateY(180deg); border: 10px solid #868e06; color: var(--dark-green); font-size: 80px; font-weight: bold; text-align: center; padding: 15px; }
 
-        #draw-btn { padding: 20px 70px; font-size: 30px; background: var(--bright-pink); color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 8px #9e1a6d; }
-        #draw-btn:disabled { background: #666; box-shadow: 0 8px #444; cursor: not-allowed; }
+        #draw-btn {
+    padding: 20px 70px;
+    font-size: 30px;
+    background: var(--bright-pink);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 8px #9e1a6d;
+    margin-top: 50px; /* Ето това ще избута бутона надолу от картата */
+    position: relative; /* Гарантира, че ще се появи над други слоеве, ако има такива */
+    z-index: 10;
+}
 
-        /* СТИЛОВЕ ЗА ПЕЧАТ */
+        /* ПЕЧАТ (ФИКСИРАН) */
         #tickets-layer { display: none; background: white; color: black; }
-        .page { width: 21cm; min-height: 29.7cm; padding: 1cm; margin: 0 auto; display: flex; flex-direction: column; align-items: center; page-break-after: always; box-sizing: border-box; background: white; }
-        .ticket { width: 18.5cm; height: 13.2cm; padding: 20px; border: 2px solid #333; border-radius: 15px; margin-bottom: 1cm; display: flex; flex-direction: column; box-sizing: border-box; }
-        .ticket table { border-collapse: separate; border-spacing: 6px; width: 100%; flex: 1; }
-        .ticket td { border: 1.5px solid #333; width: 20%; text-align: center; font-size: 30px; font-weight: bold; border-radius: 10px; background: white; }
-        .center-cell { background: #f0fdf4 !important; color: #1a6d42; font-size: 32px; border: 2px dashed #1a6d42 !important; }
-
+        
         @media print {
+            @page { size: A4; margin: 0; } /* Премахва системните маргини на браузъра */
+            body { background: white !important; overflow: visible !important; }
             #intro-screen, #game-container, #history-overlay { display: none !important; }
-            #tickets-layer { display: block !important; }
-            body { background: white; overflow: visible; }
+            #tickets-layer { display: block !important; width: 21cm; }
+            .page { 
+                width: 21cm; 
+                height: 29.7cm; 
+                display: flex; 
+                flex-direction: column; 
+                align-items: center; 
+                justify-content: flex-start; /* Подрежда отгоре надолу */
+                padding-top: 1cm;
+                page-break-after: always;
+                box-sizing: border-box;
+            }
+            .ticket { 
+                width: 18cm; 
+                height: 12.5cm; /* Леко намалена за сигурност */
+                padding: 15px; 
+                border: 2px solid #000; 
+                border-radius: 15px; 
+                margin-bottom: 1.5cm; /* Пространство между двата билета */
+                display: flex; 
+                flex-direction: column; 
+                box-sizing: border-box;
+                background: white !important;
+                -webkit-print-color-adjust: exact;
+            }
+            .ticket table { width: 100%; height: 80%; border-collapse: separate; border-spacing: 4px; }
+            .ticket td { border: 1.5px solid #000; text-align: center; font-size: 26px; font-weight: bold; height: 18%; border-radius: 5px; }
+            .center-cell { background: #f0fdf4 !important; border: 2px dashed #1a6d42 !important; color: #1a6d42; }
+            .ticket-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 1px solid #ddd; }
         }
 
-        /* ИСТОРИЯ */
-        #history-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.97); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 2000; }
-        #history-content { background: #fff; color: #222; width: 85%; max-height: 70%; border-radius: 20px; padding: 30px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+        #history-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.96); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 2000; }
+        #history-content { background: #fff; color: #222; width: 85%; max-height: 70%; border-radius: 20px; padding: 35px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
     </style>
 </head>
 <body>
@@ -88,15 +144,19 @@
     <div id="intro-screen">
         <h1>MATH BINGO</h1>
         <div class="author">Created by Dochka Kyuchukova</div>
+        
         <div class="setup-box">
-            <label style="font-weight: bold; letter-spacing: 1px;">ИЗБЕРЕТЕ МАТЕМАТИЧЕСКИ РЕЖИМ:</label><br>
+            <label for="game-mode">⚙️ Изберете режим на задачите:</label>
             <select id="game-mode">
-                <option value="multi">✖️ Умножение и Деление</option>
-                <option value="plus">➕ Събиране до 100</option>
-                <option value="minus">➖ Изваждане до 100</option>
-                <option value="mixed">🔀 Смесено: Събиране и Изваждане</option>
+                <option value="multi">✖️ Само умножение</option>
+                <option value="div">➗ Само деление</option>
+                <option value="multiDiv">🔄 Умножение и деление (комбинирано)</option>
+                <option value="add">➕ Само събиране до 100</option>
+                <option value="sub">➖ Само изваждане до 100</option>
+                <option value="addSub">🔄 Събиране и изваждане (комбинирано)</option>
             </select>
         </div>
+
         <div class="btn-group">
             <button id="print-trigger-btn" onclick="prepareAndPrint()">🖨️ ПЕЧАТАЙ БИЛЕТИ</button>
             <button id="start-btn" onclick="startGame()">🚀 СТАРТ НА ИГРАТА</button>
@@ -106,26 +166,27 @@
     <div id="game-container">
         <div class="sphere-container">
             <div id="lotto-sphere"></div>
-            <button style="margin-top:25px; padding:12px 25px; background:rgba(255,255,255,0.1); border:2px solid var(--sky-blue); color:var(--sky-blue); border-radius:15px; cursor:pointer; font-weight:bold;" onclick="toggleHistory(true)">📋 ПРОВЕРКА НА ИЗТЕГЛЕНИ</button>
+            <button style="margin-top:20px; padding:10px 20px; background:rgba(0,0,0,0.3); border:2px solid var(--sky-blue); color:var(--sky-blue); border-radius:10px; cursor:pointer;" onclick="toggleHistory(true)">📋 ИСТОРИЯ</button>
         </div>
+
         <div class="task-section">
-            <h2 id="mode-title" style="color: var(--sky-blue); font-size: 45px; margin-bottom: 5px; text-shadow: 2px 2px #000;">MATH BINGO</h2>
+            <h1 style="font-size: 50px; color: var(--sky-blue); margin: 0;">MATH BINGO</h1>
             <div class="flip-card">
                 <div class="card-inner" id="card-inner">
                     <div class="card-face card-front">?</div>
                     <div class="card-face card-back" id="riddle-text">--</div>
                 </div>
             </div>
-            <button id="draw-btn" onclick="drawBall()">ИЗТЕГЛИ ЗАДАЧА</button>
+            <button id="draw-btn" onclick="drawBall()">НОВА ЗАДАЧА</button>
         </div>
     </div>
 
     <div id="tickets-layer"></div>
 
     <div id="history-overlay">
-        <h1 style="color: var(--sky-blue); margin-bottom: 20px;">СПИСЪК НА ИЗТЕГЛЕНИТЕ ЗАДАЧИ</h1>
+        <h1 style="color: var(--sky-blue);">ИЗТЕГЛЕНИ ЗАДАЧИ</h1>
         <div id="history-content"></div>
-        <button style="margin-top:30px; padding:15px 50px; background:var(--bright-pink); color:white; border:none; border-radius:15px; cursor:pointer; font-size:20px; font-weight:bold;" onclick="toggleHistory(false)">ЗАТВОРИ</button>
+        <button style="margin-top: 25px; padding: 15px 40px; background: var(--dark-green); color: white; border: none; border-radius: 10px; cursor: pointer;" onclick="toggleHistory(false)">ЗАТВОРИ</button>
     </div>
 
     <script>
@@ -138,146 +199,114 @@
             o.start(); o.stop(audioCtx.currentTime + d);
         }
 
-        // Генератори на задачи
-        function genPlus() {
-            let a = Math.floor(Math.random() * 45) + 5;
-            let b = Math.floor(Math.random() * 45) + 5;
-            return { q: `${a} + ${b}`, a: a + b };
-        }
-        function genMinus() {
-            let a = Math.floor(Math.random() * 60) + 40;
-            let b = Math.floor(Math.random() * 35) + 1;
-            return { q: `${a} - ${b}`, a: a - b };
-        }
-
-        const data = {
-            multi: [
-                {q:"2x9", a:18}, {q:"3x8", a:24}, {q:"4x7", a:28}, {q:"5x6", a:30}, {q:"6x9", a:54}, {q:"7x8", a:56},
-                {q:"8x4", a:32}, {q:"9x5", a:45}, {q:"4x4", a:16}, {q:"7x7", a:49}, {q:"6x8", a:48}, {q:"9x9", a:81},
-                {q:"5x7", a:35}, {q:"18:2", a:9}, {q:"24:3", a:8}, {q:"28:4", a:7}, {q:"30:5", a:6}, {q:"54:6", a:9},
-                {q:"45:9", a:5}, {q:"7x3", a:21}, {q:"4x9", a:36}, {q:"8x8", a:64}, {q:"10x10", a:100}, {q:"12:2", a:6},
-                {q:"3x3", a:9}, {q:"2x5", a:10}, {q:"10x4", a:40}, {q:"5x5", a:25}, {q:"6x6", a:36}, {q:"2x8", a:16},
-                {q:"14:2", a:7}, {q:"40:5", a:8}, {q:"32:4", a:8}, {q:"63:9", a:7}, {q:"10x7", a:70}, {q:"4x8", a:32}
-            ],
-            plus: Array.from({length: 45}, genPlus),
-            minus: Array.from({length: 45}, genMinus),
-            mixed: []
-        };
-        // Генериране на смесени
-        data.mixed = [...Array.from({length: 25}, genPlus), ...Array.from({length: 25}, genMinus)];
-
-        let pool = [];
-        let history = [];
-        let currentMode = 'multi';
-        const balls = [];
-
-        function startGame() {
-            currentMode = document.getElementById('game-mode').value;
-            pool = [...data[currentMode]].sort(() => 0.5 - Math.random());
-            document.getElementById('intro-screen').style.display = 'none';
-            
-            const titles = {multi: "УМНОЖЕНИЕ", plus: "СЪБИРАНЕ", minus: "ИЗВАЖДАНЕ", mixed: "СМЕСЕНО +/-"};
-            document.getElementById('mode-title').innerText = titles[currentMode];
-            if (audioCtx.state === 'suspended') audioCtx.resume();
+        function generateUniqueData(mode) {
+            let res = [];
+            let seen = new Set();
+            if(mode === 'multi' || mode === 'multiDiv') {
+                for(let i=2; i<=10; i++) for(let j=2; j<=10; j++) res.push({q: `${i} x ${j}`, a: i*j});
+            }
+            if(mode === 'div' || mode === 'multiDiv') {
+                for(let i=2; i<=10; i++) for(let j=2; j<=10; j++) res.push({q: `${i*j} : ${i}`, a: j});
+            }
+            if(mode === 'add' || mode === 'addSub') {
+                while(res.filter(x => x.q.includes('+')).length < 60) {
+                    let a = Math.floor(Math.random()*80)+2, b = Math.floor(Math.random()*(100-a))+1;
+                    let key = `${a}+${b}`; if(!seen.has(key)){ res.push({q: `${a} + ${b}`, a: a+b}); seen.add(key); }
+                }
+            }
+            if(mode === 'sub' || mode === 'addSub') {
+                while(res.filter(x => x.q.includes('-')).length < 60) {
+                    let a = Math.floor(Math.random()*90)+10, b = Math.floor(Math.random()*a)+1;
+                    let key = `${a}-${b}`; if(!seen.has(key)){ res.push({q: `${a} - ${b}`, a: a-b}); seen.add(key); }
+                }
+            }
+            return res;
         }
 
+        let pool = [], history = [], balls = [];
         const sphere = document.getElementById('lotto-sphere');
-        for (let i = 0; i < 35; i++) {
-            const el = document.createElement('div'); el.className = 'ball'; el.innerText = i + 1;
-            el.style.left = Math.random() * 380 + 'px'; el.style.top = Math.random() * 380 + 'px';
-            sphere.appendChild(el);
-            balls.push({ el, x: Math.random()*2-1, y: Math.random()*2-1, speed: 1.5 });
-        }
 
-        function updatePhysics() {
+        function initBalls() {
+            sphere.innerHTML = ''; balls = [];
+            for(let i=0; i<40; i++) {
+                const el = document.createElement('div');
+                el.className = 'ball'; el.innerText = '?';
+                el.style.left = Math.random()*410+'px'; el.style.top = Math.random()*410+'px';
+                sphere.appendChild(el);
+                balls.push({el, x: Math.random()*2-1, y: Math.random()*2-1, speed: 1.5});
+            }
+        }
+        initBalls();
+
+        function update() {
             balls.forEach(b => {
                 let x = parseFloat(b.el.style.left), y = parseFloat(b.el.style.top);
-                if (x <= 5 || x >= 395) b.x *= -1; if (y <= 5 || y >= 395) b.y *= -1;
-                b.el.style.left = (x + b.x * b.speed) + 'px'; b.el.style.top = (y + b.y * b.speed) + 'px';
+                if(x<=5 || x>=425) b.x*=-1; if(y<=5 || y>=425) b.y*=-1;
+                b.el.style.left = (x+b.x*b.speed)+'px'; b.el.style.top = (y+b.y*b.speed)+'px';
             });
-            requestAnimationFrame(updatePhysics);
+            requestAnimationFrame(update);
         }
-        updatePhysics();
+        update();
+
+        function startGame() {
+            if(audioCtx.state==='suspended') audioCtx.resume();
+            const mode = document.getElementById('game-mode').value;
+            pool = generateUniqueData(mode).sort(() => Math.random()-0.5);
+            history = []; updateHistoryUI();
+            document.getElementById('intro-screen').style.display = 'none';
+        }
 
         function drawBall() {
-            if (pool.length === 0) { alert("Всички задачи за този режим бяха изтеглени!"); return; }
-            const btn = document.getElementById('draw-btn');
-            btn.disabled = true;
+            if(pool.length===0) return;
+            const btn = document.getElementById('draw-btn'); btn.disabled = true;
             document.getElementById('card-inner').classList.remove('is-flipped');
-            
-            balls.forEach(b => b.speed = 18);
+            balls.forEach(b => b.speed = 15);
             setTimeout(() => {
                 balls.forEach(b => b.speed = 1.5);
-                const picked = pool.pop();
-                history.push(picked);
-                
-                document.getElementById('riddle-text').innerText = picked.q;
+                playSound(600, 0.4);
+                const item = pool.pop();
+                history.push(item); updateHistoryUI();
+                document.getElementById('riddle-text').innerText = item.q;
                 document.getElementById('card-inner').classList.add('is-flipped');
-                playSound(550, 0.5);
                 btn.disabled = false;
-                updateHistoryUI();
-            }, 1100);
+            }, 1000);
         }
 
-        function toggleHistory(show) { document.getElementById('history-overlay').style.display = show ? 'flex' : 'none'; }
-        
+        function toggleHistory(s) { document.getElementById('history-overlay').style.display = s?'flex':'none'; }
         function updateHistoryUI() {
-            document.getElementById('history-content').innerHTML = history.map((item, i) => `
-                <div style="background:#f8f9fa; padding:15px; border-radius:12px; text-align:center; border-left: 5px solid var(--dark-green); box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                    <small style="color:#888; font-weight:bold;">ТЕГЛЕНЕ №${i+1}</small><br>
-                    <span style="font-size:22px;">${item.q} = </span><b style="color:#e74c3c; font-size:26px;">${item.a}</b>
-                </div>`).join('');
+            document.getElementById('history-content').innerHTML = history.map((it, i) => `
+                <div class="history-item"><b>№${i+1}:</b> ${it.q} = <span style="color:red">${it.a}</span></div>
+            `).join('');
         }
 
         function prepareAndPrint() {
             const mode = document.getElementById('game-mode').value;
-            const modeName = {multi:"Умножение/Деление", plus:"Събиране", minus:"Изваждане", mixed:"Смесено +/-"}[mode];
-            const allAnswers = [...new Set(data[mode].map(item => item.a))];
-            
-            if (allAnswers.length < 24) {
-                alert("Грешка: Недостатъчно уникални отговори за този режим. Добавете още задачи в кода.");
-                return;
-            }
+            const data = generateUniqueData(mode);
+            const answers = [...new Set(data.map(t => t.a))];
+            if(answers.length < 24) { alert("Недостатъчно уникални отговори!"); return; }
 
-            const container = document.getElementById('tickets-layer');
-            container.innerHTML = "";
-            
-            for (let i = 1; i <= 20; i++) {
+            const layer = document.getElementById('tickets-layer');
+            layer.innerHTML = "";
+            for(let i=1; i<=24; i++) {
                 let page;
-                if (i % 2 !== 0) { 
-                    page = document.createElement('div');
-                    page.className = 'page'; 
-                    container.appendChild(page); 
-                } else {
-                    page = container.lastChild;
-                }
-                
-                let shuffled = [...allAnswers].sort(() => 0.5 - Math.random());
-                let selected = shuffled.slice(0, 24);
-                
-                let tHtml = `<div class="ticket">
-                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #eee; padding-bottom:10px; margin-bottom:10px;">
-                        <span style="font-size:12px; color:#999;">Created by DK</span>
-                        <b style="font-size:22px; color:var(--dark-green); letter-spacing:1px;">MATH BINGO</b>
-                        <span style="background:#333; color:white; padding:4px 10px; border-radius:5px; font-weight:bold;">№${i}</span>
-                    </div>
+                if((i-1)%2===0) { page = document.createElement('div'); page.className='page'; layer.appendChild(page); }
+                else { page = layer.lastElementChild; }
+
+                const selected = [...answers].sort(() => 0.5 - Math.random()).slice(0, 24);
+                let html = `<div class="ticket">
+                    <div class="ticket-header"><h2>MATH BINGO</h2><b>№${i}</b></div>
                     <table>`;
-                let cellIdx = 0;
-                for (let r = 0; r < 5; r++) {
-                    tHtml += "<tr>";
-                    for (let c = 0; c < 5; c++) {
-                        if (r === 2 && c === 2) tHtml += `<td class="center-cell">ДК</td>`;
-                        else { tHtml += `<td>${selected[cellIdx++]}</td>`; }
+                let idx = 0;
+                for(let r=0; r<5; r++) {
+                    html += "<tr>";
+                    for(let c=0; c<5; c++) {
+                        if(r===2 && c===2) html += `<td class="center-cell">ДК</td>`;
+                        else { html += `<td>${selected[idx]}</td>`; idx++; }
                     }
-                    tHtml += "</tr>";
+                    html += "</tr>";
                 }
-                tHtml += `</table>
-                    <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:11px; color:#666;">
-                        <span>Режим: ${modeName}</span>
-                        <span>Чуй задачата и зачеркни отговора!</span>
-                    </div>
-                </div>`;
-                page.innerHTML += tHtml;
+                html += `</table><div style="text-align:center; font-size:10px; margin-top:auto; color:#666;">Created by Dochka Kyuchukova</div></div>`;
+                page.innerHTML += html;
             }
             window.print();
         }
